@@ -61,6 +61,9 @@ class Config:
 
     # --- Lo que ve cada banco ---
     ver_rivales: bool = True                # E6: ve o no los tipos de los demás bancos
+    ver_anio: bool = False                  # ve o no cuánto falta para acabar el episodio. False: los 30 años son
+                                            # un corte de la simulación, no el fin del banco; si lo ve, aprende a
+                                            # dejar de prestar al final (Pardo et al. 2018, "Time Limits in RL")
 
     # --- Reparto de la demanda de crédito entre bancos ---
     temperatura_softmax: float = 0.015      # calibrada con Optuna (herramientas/calibrar_temperatura.py, 1000 hogares, 40 trials)

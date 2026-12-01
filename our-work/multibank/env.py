@@ -172,7 +172,7 @@ class MultiBankEnv:
             perdidas, morosos,
             m_e, m_h, prima, self.tipos.umbral / cfg.umbral_max,
             riv_e, riv_h, riv_p,
-            np.full(self.N, self.t / cfg.episode_length), np.full(self.N, excedente / K_total),
+            np.full(self.N, self.t / cfg.episode_length if cfg.ver_anio else 0.0), np.full(self.N, excedente / K_total),
         ], axis=1)
         return np.nan_to_num(obs, nan=0.0, posinf=10.0, neginf=-10.0).astype(np.float32)
 
