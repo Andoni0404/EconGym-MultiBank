@@ -1,0 +1,5 @@
+algo,semillas,capital_vs_fijas,capital_vs_fijas_std,quiebra_vs_fijas,capital_vs_si_mismo,dif_vs_ippo,dif_vs_ippo_std
+mappo,3,6.476,0.095,0.07,6.456,-0.135,0.909
+ippo,3,6.246,0.138,0.04,6.778,,
+maddpg,3,5.598,1.044,0.06,5.16,-1.553,1.71
+iddpg,3,4.77,1.254,0.067,5.921,-1.571,2.881

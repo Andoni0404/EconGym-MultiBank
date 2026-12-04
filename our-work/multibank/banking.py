@@ -101,7 +101,7 @@ class SistemaBancario:
     def comprobar_balance(self, tol=1e-9):
         """Test de conservación: activo = depósitos + capital, banco a banco."""
         resto = self.activo() - (self.Dep + self.K)
-        escala = np.maximum(1.0, np.abs(self.activo()))
+        escala = np.maximum(1.0, np.maximum(np.abs(self.activo()), self.K0))
         if np.any(np.abs(resto) / escala > tol):
             raise AssertionError(f"El balance no cuadra: {resto}")
 

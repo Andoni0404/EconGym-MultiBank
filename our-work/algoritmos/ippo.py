@@ -221,6 +221,9 @@ class IPPO:
     def cargar(cls, ruta):
         """Carga un IPPO o un MAPPO (según lo que se guardó)."""
         d = torch.load(ruta, weights_only=False)
+        if d.get("tipo") in ("MADDPG", "IDDPG"):         # off-policy (algoritmos/maddpg.py)
+            from algoritmos.maddpg import MADDPG
+            return MADDPG.cargar(ruta)
         if d.get("tipo") == "MAPPO" and cls is IPPO:
             from algoritmos.mappo import MAPPO
             cls = MAPPO
